@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №3 - OIDC</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; line-height: 1.6; }
+        .container { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        button { background-color: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ccc; min-height: 50px; }
+        .status { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Інтеграція з IAM платформою (OIDC)</h1>
+        <p>Натисніть кнопку нижче, щоб пройти аутентифікацію через Casdoor.</p>
+
+        <button onclick="window.location.href='/login'">Увійти через Casdoor</button>
+
+        <div class="status">Перевірка захищеного ресурсу:</div>
+        <p>Після логіну натисніть цю кнопку, щоб отримати дані профілю за допомогою токена:</p>
+        <button onclick="getUserInfo()" style="background-color: #28a745;">Отримати дані користувача</button>
+
+        <h3>Результат запиту:</h3>
+        <pre id="userInfo">Тут з'являться дані після запиту...</pre>
+    </div>
+
+    <script>
+        async function getUserInfo() {
+            const display = document.getElementById('userInfo');
+            display.innerText = "Завантаження...";
+
+            try {
+                const response = await fetch('/user-info');
+                const data = await response.json();
+                display.innerText = JSON.stringify(data, null, 2);
+            } catch (error) {
+                display.innerText = "Помилка: " + error;
+            }
+        }
+    </script>
+</body>
+</html>
